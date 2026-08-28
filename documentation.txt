@@ -1,0 +1,35 @@
+alembic.ini: Configures Alembic migrations, database URL, and logging.
+pytest.ini: Configures pytest’s Python path and test directory.
+requirements.txt: Lists Python dependencies.
+app/init.py: Identifies the main application package.
+app/main.py: Creates the FastAPI app, registers routes, and exposes a health endpoint.
+app/seed.py: Adds development admin, course, module, and lecture data idempotently.
+app/api/init.py: Initializes the API package.
+app/api/v1/init.py: Initializes the version 1 API package.
+app/api/v1/routes.py: Defines course, module, and lecture API endpoints.
+app/core/init.py: Initializes the core package.
+app/core/config.py: Loads and caches application settings from environment variables.
+app/db/init.py: Initializes the database package.
+app/db/base.py: Defines the SQLAlchemy declarative base class.
+app/db/session.py: Creates the database engine, sessions, and FastAPI database dependency.
+app/models/init.py: Imports and exports all SQLAlchemy models.
+app/models/enums.py: Defines user roles, enrollment statuses, and exercise difficulty levels.
+app/models/mixins.py: Provides reusable created and updated timestamp columns.
+app/models/user.py: Defines the user database model.
+app/models/course.py: Defines the course model and its module and enrollment relationships.
+app/models/module.py: Defines course modules and their lecture relationships.
+app/models/lecture.py: Defines lectures, video metadata, and exercise/progress relationships.
+app/models/exercise.py: Defines coding exercises and their evaluation metadata.
+app/models/enrollment.py: Defines user course enrollments and enrollment status.
+app/models/progress.py: Tracks a user’s lecture completion progress.
+app/schemas/init.py: Initializes the API schemas package.
+app/schemas/course.py: Defines course creation and response validation schemas.
+app/schemas/module.py: Defines module creation and response validation schemas.
+app/schemas/lecture.py: Defines lecture creation and response validation schemas.
+app/services/init.py: Initializes the services package.
+app/services/content.py: Implements database operations for courses, modules, and lectures.
+alembic/env.py: Connects Alembic to application settings and SQLAlchemy model metadata.
+alembic/script.py.mako: Template for generating new migration files.
+alembic/versions/20260826_0001_initial_schema.py: Creates and removes the initial LMS database schema.
+tests/conftest.py: Configures the PostgreSQL test database, fixtures, and FastAPI test client.
+tests/test_content_api.py: Tests health checks, course/module/lecture APIs, validation, and database uniqueness constraints.
