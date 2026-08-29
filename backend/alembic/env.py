@@ -8,7 +8,10 @@ from app.db.base import Base
 from app.models import course, enrollment, exercise, lecture, module, progress, user  # noqa: F401
 
 config = context.config
-config.set_main_option("sqlalchemy.url", get_settings().database_url)
+# Alembic stores options in ConfigParser, where '%' begins interpolation.
+# Escape it for ConfigParser; reads from the config resolve '%%' back to '%'
+# before SQLAlchemy receives the URL.
+config.set_main_option("sqlalchemy.url", get_settings().database_url.replace("%", "%%"))
 
 if config.config_file_name is not None:
     fileConfig(config.config_file_name)
